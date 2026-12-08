@@ -1,0 +1,154 @@
+{
+ "$defs": {
+  "ClarificationQuestion": {
+   "properties": {
+    "field": {
+     "minLength": 1,
+     "title": "Field",
+     "type": "string"
+    },
+    "question_ar": {
+     "minLength": 1,
+     "title": "Question Ar",
+     "type": "string"
+    },
+    "question_en": {
+     "minLength": 1,
+     "title": "Question En",
+     "type": "string"
+    }
+   },
+   "required": [
+    "field",
+    "question_ar",
+    "question_en"
+   ],
+   "title": "ClarificationQuestion",
+   "type": "object"
+  },
+  "ExtractedField": {
+   "properties": {
+    "value": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "boolean"
+      },
+      {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Value"
+    },
+    "unit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Unit"
+    },
+    "source": {
+     "default": "user",
+     "enum": [
+      "user",
+      "uploaded_file",
+      "assumption"
+     ],
+     "title": "Source",
+     "type": "string"
+    },
+    "confirmed": {
+     "default": false,
+     "title": "Confirmed",
+     "type": "boolean"
+    }
+   },
+   "title": "ExtractedField",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "template": {
+   "default": "unknown",
+   "enum": [
+    "maximize_profit_v1",
+    "unknown"
+   ],
+   "title": "Template",
+   "type": "string"
+  },
+  "language": {
+   "default": "en",
+   "enum": [
+    "ar",
+    "en"
+   ],
+   "title": "Language",
+   "type": "string"
+  },
+  "fields": {
+   "additionalProperties": {
+    "$ref": "#/$defs/ExtractedField"
+   },
+   "title": "Fields",
+   "type": "object"
+  },
+  "missing_fields": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Missing Fields",
+   "type": "array"
+  },
+  "clarification_questions": {
+   "items": {
+    "$ref": "#/$defs/ClarificationQuestion"
+   },
+   "title": "Clarification Questions",
+   "type": "array"
+  },
+  "requires_user_confirmation": {
+   "default": true,
+   "title": "Requires User Confirmation",
+   "type": "boolean"
+  }
+ },
+ "title": "ExtractionResult",
+ "type": "object"
+}

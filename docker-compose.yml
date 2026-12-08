@@ -1,0 +1,44 @@
+# Production-style stack: PostgreSQL + API (migrations run on start) + frontend.
+#   cp .env.example .env            # set POSTGRES_PASSWORD, GEMINI_API_KEY (optional), PUBLIC_API_URL
+#   docker compose up --build -d
+#   open http://localhost:3000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-planning}
+      POSTGRES_USER: ${POSTGRES_USER:-planning}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-planning} -d ${POSTGRES_DB:-planning}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-planning}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-planning}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL_NAME: ${GEMINI_MODEL_NAME:-gemini-2.5-flash}
+      AI_MODE: ${AI_MODE:-auto}
+      SOLVER_TIME_LIMIT: ${SOLVER_TIME_LIMIT:-30}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      SEED_DEMO_FACTORY: ${SEED_DEMO_FACTORY:-true}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      args: { NEXT_PUBLIC_API_URL: "${PUBLIC_API_URL:-http://localhost:8000}" }
+    depends_on: [api]
+    ports: ["3000:3000"]
+    restart: unless-stopped
+
+volumes:
+  pgdata:

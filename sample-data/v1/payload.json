@@ -1,0 +1,197 @@
+{
+  "template": "maximize_profit_v1",
+  "currency": "EGP",
+  "horizon_label": "week",
+  "demand_policy": "shortage_allowed",
+  "cost_convention": "conversion_only",
+  "products": [
+    {
+      "id": "A",
+      "name": "Steel bracket",
+      "unit": "unit"
+    },
+    {
+      "id": "B",
+      "name": "Aluminium frame",
+      "unit": "unit"
+    },
+    {
+      "id": "C",
+      "name": "Plastic housing",
+      "unit": "unit"
+    }
+  ],
+  "machines": [
+    {
+      "id": "M1",
+      "name": "Press line",
+      "capacity_hours": 160
+    },
+    {
+      "id": "M2",
+      "name": "Lathe",
+      "capacity_hours": 120
+    },
+    {
+      "id": "M3",
+      "name": "Packing",
+      "capacity_hours": 140
+    }
+  ],
+  "materials": [
+    {
+      "id": "K1",
+      "name": "Steel sheet",
+      "unit": "kg",
+      "stock": 500,
+      "purchase_cost": 20,
+      "purchase_limit": 1000
+    },
+    {
+      "id": "K2",
+      "name": "Aluminium bar",
+      "unit": "kg",
+      "stock": 200,
+      "purchase_cost": 35,
+      "purchase_limit": 800
+    },
+    {
+      "id": "K3",
+      "name": "Plastic granules",
+      "unit": "kg",
+      "stock": 0,
+      "purchase_cost": 12,
+      "purchase_limit": 600
+    }
+  ],
+  "regions": [
+    {
+      "id": "CAI",
+      "name": "Cairo",
+      "transport_capacity": 400
+    },
+    {
+      "id": "ALX",
+      "name": "Alexandria",
+      "transport_capacity": 200
+    }
+  ],
+  "production": [
+    {
+      "product": "A",
+      "machine": "M1",
+      "time_per_unit": 0.5,
+      "cost_per_unit": 30
+    },
+    {
+      "product": "A",
+      "machine": "M2",
+      "time_per_unit": 0.7,
+      "cost_per_unit": 36
+    },
+    {
+      "product": "A",
+      "machine": "M3",
+      "time_per_unit": 0.2,
+      "cost_per_unit": 8
+    },
+    {
+      "product": "B",
+      "machine": "M1",
+      "time_per_unit": 0.6,
+      "cost_per_unit": 34
+    },
+    {
+      "product": "B",
+      "machine": "M3",
+      "time_per_unit": 0.25,
+      "cost_per_unit": 9
+    },
+    {
+      "product": "C",
+      "machine": "M2",
+      "time_per_unit": 0.4,
+      "cost_per_unit": 22
+    },
+    {
+      "product": "C",
+      "machine": "M3",
+      "time_per_unit": 0.15,
+      "cost_per_unit": 6
+    }
+  ],
+  "bom": [
+    {
+      "product": "A",
+      "material": "K1",
+      "qty_per_unit": 1.2
+    },
+    {
+      "product": "B",
+      "material": "K2",
+      "qty_per_unit": 0.9
+    },
+    {
+      "product": "B",
+      "material": "K1",
+      "qty_per_unit": 0.3
+    },
+    {
+      "product": "C",
+      "material": "K3",
+      "qty_per_unit": 0.6
+    }
+  ],
+  "demand": [
+    {
+      "product": "A",
+      "region": "CAI",
+      "quantity": 300,
+      "price": 120,
+      "ship_cost": 5,
+      "shortage_penalty": 15
+    },
+    {
+      "product": "A",
+      "region": "ALX",
+      "quantity": 150,
+      "price": 118,
+      "ship_cost": 9,
+      "shortage_penalty": 15
+    },
+    {
+      "product": "B",
+      "region": "CAI",
+      "quantity": 200,
+      "price": 150,
+      "ship_cost": 5,
+      "shortage_penalty": 20
+    },
+    {
+      "product": "B",
+      "region": "ALX",
+      "quantity": 100,
+      "price": 149,
+      "ship_cost": 9,
+      "shortage_penalty": 20
+    },
+    {
+      "product": "C",
+      "region": "CAI",
+      "quantity": 120,
+      "price": 60,
+      "ship_cost": 4,
+      "shortage_penalty": 8
+    },
+    {
+      "product": "C",
+      "region": "ALX",
+      "quantity": 30,
+      "price": 60,
+      "ship_cost": 7,
+      "shortage_penalty": 8
+    }
+  ],
+  "budget": 500000,
+  "time_limit_seconds": 30
+}

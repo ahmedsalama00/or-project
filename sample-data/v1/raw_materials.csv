@@ -1,0 +1,5 @@
+# Synthetic — not real factory data (see assumptions.md)
+material_id,name,unit,stock,purchase_cost,purchase_limit
+K1,Steel sheet,kg,500,20,1000
+K2,Aluminium bar,kg,200,35,800
+K3,Plastic granules,kg,0,12,600

@@ -1,0 +1,5 @@
+code,name,unit,capacity,cost_per_unit
+TANK,Maceration / mixing tank volume,litre,1500,0
+LABOUR,Direct labour,h,1200,40
+PACKH,Packaging line hours,h,45,0
+QC,QC lab hours,h,30,0

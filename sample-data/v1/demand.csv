@@ -1,0 +1,8 @@
+# Synthetic — not real factory data (see assumptions.md)
+product_id,region_id,quantity,price,ship_cost,shortage_penalty
+A,CAI,300,120,5,15
+A,ALX,150,118,9,15
+B,CAI,200,150,5,20
+B,ALX,100,149,9,20
+C,CAI,120,60,4,8
+C,ALX,30,60,7,8

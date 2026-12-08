@@ -1,0 +1,7 @@
+product_code,machine_code,time_per_unit,cost_per_unit
+REBAR12,RM1,0.04,350
+REBAR12,RM2,0.045,380
+REBAR16,RM1,0.036,330
+REBAR16,RM2,0.04,360
+WIRE65,WRM,0.05,420
+ANGLE50,RM2,0.055,400

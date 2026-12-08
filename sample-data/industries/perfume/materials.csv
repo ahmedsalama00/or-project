@@ -1,0 +1,9 @@
+code,name,unit,purchase_cost,purchase_limit
+CONC,Fragrance concentrate (imported),kg,4200,120
+ALC,Perfumer's alcohol 96 % (permit),litre,95,3000
+DIW,Deionised water,litre,3,5000
+BOT50,Glass bottle 50 ml,piece,18,6000
+BOT100,Glass bottle 100 ml,piece,24,8000
+BOT200,PET bottle 200 ml,piece,9,5000
+PUMP,Spray pump + cap,piece,7,15000
+BOX,Printed box,piece,6,12000

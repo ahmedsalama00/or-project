@@ -1,0 +1,8 @@
+product_code,machine_code,time_per_unit,cost_per_unit
+A,M1,0.5,30
+A,M2,0.7,36
+A,M3,0.2,8
+B,M1,0.6,34
+B,M3,0.25,9
+C,M2,0.4,22
+C,M3,0.15,6

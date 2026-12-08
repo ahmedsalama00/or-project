@@ -1,0 +1,7 @@
+product_code,region_code,quantity,price,ship_cost
+A,CAI,300,120,5
+A,ALX,150,118,9
+B,CAI,200,150,5
+B,ALX,100,149,9
+C,CAI,120,60,4
+C,ALX,30,60,7

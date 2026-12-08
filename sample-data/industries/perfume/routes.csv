@@ -1,0 +1,7 @@
+product_code,machine_code,time_per_unit,cost_per_unit
+EDP50,FILL1,0.001,3.0
+EDP50,FILL2,0.0025,4.0
+EDP100,FILL1,0.0012,3.5
+EDP100,FILL2,0.0028,4.5
+EDT100,FILL1,0.0012,3.5
+MIST200,FILL2,0.003,2.5

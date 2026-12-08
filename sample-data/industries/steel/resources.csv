@@ -1,0 +1,5 @@
+code,name,unit,capacity,cost_per_unit
+MELT,Melt shop — liquid steel (EAF + caster),ton,3000,0
+ELEC,Electricity (contracted),MWh,2200,2400
+LABOUR,Direct labour,h,9000,45
+GAS,Natural gas — reheating furnace,MMBtu,30000,180

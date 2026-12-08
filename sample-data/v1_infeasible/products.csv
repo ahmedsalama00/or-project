@@ -1,0 +1,5 @@
+# Synthetic — not real factory data (see assumptions.md)
+product_id,name,unit
+A,Steel bracket,unit
+B,Aluminium frame,unit
+C,Plastic housing,unit

@@ -1,0 +1,4 @@
+code,name,capacity_hours
+RM1,Bar rolling mill 1 (25 t/h),120
+RM2,Bar rolling mill 2 (22 t/h),100
+WRM,Wire-rod mill (20 t/h),90

@@ -1,0 +1,14 @@
+# generated / local
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.next/
+*.db
+.env
+.env.local
+backend/.env
+frontend/.env.local
+test-results/
+playwright-report/
+.pytest_cache/

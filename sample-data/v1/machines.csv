@@ -1,0 +1,5 @@
+# Synthetic — not real factory data (see assumptions.md)
+machine_id,name,capacity_hours
+M1,Press line,160
+M2,Lathe,120
+M3,Packing,140

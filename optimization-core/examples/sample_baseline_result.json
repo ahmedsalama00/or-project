@@ -1,0 +1,328 @@
+{
+  "status": "FEASIBLE",
+  "template": "maximize_profit_v1",
+  "model_version": "1.1.0",
+  "method": "baseline_greedy",
+  "solver_backend": "greedy+swap",
+  "objective_value": 65900.0,
+  "production_plan": [
+    {
+      "product": "A",
+      "machine": "M1",
+      "quantity": 0.0
+    },
+    {
+      "product": "A",
+      "machine": "M2",
+      "quantity": 0.0
+    },
+    {
+      "product": "A",
+      "machine": "M3",
+      "quantity": 300.0
+    },
+    {
+      "product": "B",
+      "machine": "M1",
+      "quantity": 0.0
+    },
+    {
+      "product": "B",
+      "machine": "M3",
+      "quantity": 300.0
+    },
+    {
+      "product": "C",
+      "machine": "M2",
+      "quantity": 0.0
+    },
+    {
+      "product": "C",
+      "machine": "M3",
+      "quantity": 0.0
+    }
+  ],
+  "material_usage": [
+    {
+      "material": "K1",
+      "consumed": 450.0,
+      "from_stock": 450.0,
+      "purchased": 0.0,
+      "purchase_limit": 1000.0
+    },
+    {
+      "material": "K2",
+      "consumed": 270.0,
+      "from_stock": 200.0,
+      "purchased": 70.0,
+      "purchase_limit": 800.0
+    },
+    {
+      "material": "K3",
+      "consumed": 0.0,
+      "from_stock": 0.0,
+      "purchased": 0.0,
+      "purchase_limit": 600.0
+    }
+  ],
+  "shipments": [
+    {
+      "product": "A",
+      "region": "CAI",
+      "quantity": 200.0,
+      "demand": 300.0,
+      "unmet": 100.0
+    },
+    {
+      "product": "A",
+      "region": "ALX",
+      "quantity": 100.0,
+      "demand": 150.0,
+      "unmet": 50.0
+    },
+    {
+      "product": "B",
+      "region": "CAI",
+      "quantity": 200.0,
+      "demand": 200.0,
+      "unmet": 0.0
+    },
+    {
+      "product": "B",
+      "region": "ALX",
+      "quantity": 100.0,
+      "demand": 100.0,
+      "unmet": 0.0
+    },
+    {
+      "product": "C",
+      "region": "CAI",
+      "quantity": 0.0,
+      "demand": 120.0,
+      "unmet": 120.0
+    },
+    {
+      "product": "C",
+      "region": "ALX",
+      "quantity": 0.0,
+      "demand": 30.0,
+      "unmet": 30.0
+    }
+  ],
+  "financials": {
+    "revenue": 80700.0,
+    "production_cost": 5100.0,
+    "material_purchase_cost": 2450.0,
+    "transport_cost": 3800.0,
+    "shortage_penalty": 3450.0,
+    "profit": 65900.0,
+    "cash_spent": 11350.0,
+    "budget": 500000.0,
+    "budget_used_pct": 2.27
+  },
+  "utilization": [
+    {
+      "machine": "M1",
+      "used_hours": 0.0,
+      "capacity_hours": 160.0,
+      "pct": 0.0
+    },
+    {
+      "machine": "M2",
+      "used_hours": 0.0,
+      "capacity_hours": 120.0,
+      "pct": 0.0
+    },
+    {
+      "machine": "M3",
+      "used_hours": 135.0,
+      "capacity_hours": 140.0,
+      "pct": 96.43
+    }
+  ],
+  "constraint_checks": [
+    {
+      "name": "capacity[M1]",
+      "lhs": 0.0,
+      "op": "<=",
+      "rhs": 160.0,
+      "ok": true,
+      "slack": 160.0
+    },
+    {
+      "name": "capacity[M2]",
+      "lhs": 0.0,
+      "op": "<=",
+      "rhs": 120.0,
+      "ok": true,
+      "slack": 120.0
+    },
+    {
+      "name": "capacity[M3]",
+      "lhs": 135.0,
+      "op": "<=",
+      "rhs": 140.0,
+      "ok": true,
+      "slack": 5.0
+    },
+    {
+      "name": "material[K1]",
+      "lhs": 450.0,
+      "op": "<=",
+      "rhs": 500.0,
+      "ok": true,
+      "slack": 50.0
+    },
+    {
+      "name": "purchase[K1]",
+      "lhs": 0.0,
+      "op": "<=",
+      "rhs": 1000.0,
+      "ok": true,
+      "slack": 1000.0
+    },
+    {
+      "name": "material[K2]",
+      "lhs": 270.0,
+      "op": "<=",
+      "rhs": 270.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "purchase[K2]",
+      "lhs": 70.0,
+      "op": "<=",
+      "rhs": 800.0,
+      "ok": true,
+      "slack": 730.0
+    },
+    {
+      "name": "material[K3]",
+      "lhs": 0.0,
+      "op": "<=",
+      "rhs": 0.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "purchase[K3]",
+      "lhs": 0.0,
+      "op": "<=",
+      "rhs": 600.0,
+      "ok": true,
+      "slack": 600.0
+    },
+    {
+      "name": "balance[A]",
+      "lhs": 300.0,
+      "op": "<=",
+      "rhs": 300.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "balance[B]",
+      "lhs": 300.0,
+      "op": "<=",
+      "rhs": 300.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "balance[C]",
+      "lhs": 0.0,
+      "op": "<=",
+      "rhs": 0.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "demand[A,CAI]",
+      "lhs": 300.0,
+      "op": "==",
+      "rhs": 300.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "demand[A,ALX]",
+      "lhs": 150.0,
+      "op": "==",
+      "rhs": 150.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "demand[B,CAI]",
+      "lhs": 200.0,
+      "op": "==",
+      "rhs": 200.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "demand[B,ALX]",
+      "lhs": 100.0,
+      "op": "==",
+      "rhs": 100.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "demand[C,CAI]",
+      "lhs": 120.0,
+      "op": "==",
+      "rhs": 120.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "demand[C,ALX]",
+      "lhs": 30.0,
+      "op": "==",
+      "rhs": 30.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "transport[CAI]",
+      "lhs": 400.0,
+      "op": "<=",
+      "rhs": 400.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "transport[ALX]",
+      "lhs": 200.0,
+      "op": "<=",
+      "rhs": 200.0,
+      "ok": true,
+      "slack": 0.0
+    },
+    {
+      "name": "budget",
+      "lhs": 11350.0,
+      "op": "<=",
+      "rhs": 500000.0,
+      "ok": true,
+      "slack": 488650.0
+    }
+  ],
+  "binding_constraints": [
+    "material[K2]",
+    "balance[A]",
+    "balance[B]",
+    "transport[CAI]",
+    "transport[ALX]"
+  ],
+  "warnings": [
+    "Heuristic solution \u2014 feasible but not proven optimal. Use as a baseline, not as the recommendation."
+  ],
+  "diagnostics": {
+    "improvement_swaps": 0
+  },
+  "solve_time_ms": 2,
+  "error": null
+}

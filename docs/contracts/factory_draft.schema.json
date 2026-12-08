@@ -1,0 +1,507 @@
+{
+ "$defs": {
+  "DBom": {
+   "properties": {
+    "product_code": {
+     "title": "Product Code",
+     "type": "string"
+    },
+    "material_code": {
+     "title": "Material Code",
+     "type": "string"
+    },
+    "qty_per_unit": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Qty Per Unit"
+    }
+   },
+   "required": [
+    "product_code",
+    "material_code"
+   ],
+   "title": "DBom",
+   "type": "object"
+  },
+  "DDemand": {
+   "properties": {
+    "product_code": {
+     "title": "Product Code",
+     "type": "string"
+    },
+    "region_code": {
+     "title": "Region Code",
+     "type": "string"
+    },
+    "quantity": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Quantity"
+    },
+    "price": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Price"
+    },
+    "ship_cost": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ship Cost"
+    }
+   },
+   "required": [
+    "product_code",
+    "region_code"
+   ],
+   "title": "DDemand",
+   "type": "object"
+  },
+  "DMachine": {
+   "properties": {
+    "code": {
+     "title": "Code",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "capacity_hours": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Capacity Hours"
+    }
+   },
+   "required": [
+    "code"
+   ],
+   "title": "DMachine",
+   "type": "object"
+  },
+  "DMaterial": {
+   "properties": {
+    "code": {
+     "title": "Code",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "unit": {
+     "default": "unit",
+     "title": "Unit",
+     "type": "string"
+    },
+    "purchase_cost": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Purchase Cost"
+    },
+    "purchase_limit": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Purchase Limit"
+    },
+    "stock": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Stock"
+    }
+   },
+   "required": [
+    "code"
+   ],
+   "title": "DMaterial",
+   "type": "object"
+  },
+  "DProduct": {
+   "properties": {
+    "code": {
+     "title": "Code",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "unit": {
+     "default": "unit",
+     "title": "Unit",
+     "type": "string"
+    }
+   },
+   "required": [
+    "code"
+   ],
+   "title": "DProduct",
+   "type": "object"
+  },
+  "DRegion": {
+   "properties": {
+    "code": {
+     "title": "Code",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "transport_capacity": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Transport Capacity"
+    }
+   },
+   "required": [
+    "code"
+   ],
+   "title": "DRegion",
+   "type": "object"
+  },
+  "DResource": {
+   "properties": {
+    "code": {
+     "title": "Code",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "unit": {
+     "default": "h",
+     "title": "Unit",
+     "type": "string"
+    },
+    "capacity": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Capacity"
+    },
+    "cost_per_unit": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Cost Per Unit"
+    }
+   },
+   "required": [
+    "code"
+   ],
+   "title": "DResource",
+   "type": "object"
+  },
+  "DResourceUsage": {
+   "properties": {
+    "product_code": {
+     "title": "Product Code",
+     "type": "string"
+    },
+    "resource_code": {
+     "title": "Resource Code",
+     "type": "string"
+    },
+    "qty_per_unit": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Qty Per Unit"
+    }
+   },
+   "required": [
+    "product_code",
+    "resource_code"
+   ],
+   "title": "DResourceUsage",
+   "type": "object"
+  },
+  "DRoute": {
+   "properties": {
+    "product_code": {
+     "title": "Product Code",
+     "type": "string"
+    },
+    "machine_code": {
+     "title": "Machine Code",
+     "type": "string"
+    },
+    "time_per_unit": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Time Per Unit"
+    },
+    "cost_per_unit": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Cost Per Unit"
+    }
+   },
+   "required": [
+    "product_code",
+    "machine_code"
+   ],
+   "title": "DRoute",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "business_name": {
+   "default": "",
+   "title": "Business Name",
+   "type": "string"
+  },
+  "business_type": {
+   "default": "",
+   "title": "Business Type",
+   "type": "string"
+  },
+  "language": {
+   "default": "en",
+   "title": "Language",
+   "type": "string"
+  },
+  "currency": {
+   "default": "",
+   "title": "Currency",
+   "type": "string"
+  },
+  "horizon": {
+   "default": "week",
+   "title": "Horizon",
+   "type": "string"
+  },
+  "template": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Template"
+  },
+  "demand_policy": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Demand Policy"
+  },
+  "budget": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Budget"
+  },
+  "products": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DProduct"
+   },
+   "title": "Products",
+   "type": "array"
+  },
+  "machines": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DMachine"
+   },
+   "title": "Machines",
+   "type": "array"
+  },
+  "materials": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DMaterial"
+   },
+   "title": "Materials",
+   "type": "array"
+  },
+  "regions": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DRegion"
+   },
+   "title": "Regions",
+   "type": "array"
+  },
+  "routes": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DRoute"
+   },
+   "title": "Routes",
+   "type": "array"
+  },
+  "bom": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DBom"
+   },
+   "title": "Bom",
+   "type": "array"
+  },
+  "demand": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DDemand"
+   },
+   "title": "Demand",
+   "type": "array"
+  },
+  "resources": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DResource"
+   },
+   "title": "Resources",
+   "type": "array"
+  },
+  "resource_usage": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DResourceUsage"
+   },
+   "title": "Resource Usage",
+   "type": "array"
+  },
+  "resources_declined": {
+   "default": false,
+   "title": "Resources Declined",
+   "type": "boolean"
+  },
+  "assumptions": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Assumptions",
+   "type": "array"
+  },
+  "notes": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Notes",
+   "type": "array"
+  }
+ },
+ "title": "FactoryDraft",
+ "type": "object"
+}

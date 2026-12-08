@@ -1,0 +1,6 @@
+# Synthetic — not real factory data (see assumptions.md)
+product_id,material_id,qty_per_unit
+A,K1,1.2
+B,K2,0.9
+B,K1,0.3
+C,K3,0.6

@@ -1,0 +1,4 @@
+# Synthetic — not real factory data (see assumptions.md)
+region_id,name,transport_capacity
+CAI,Cairo,400
+ALX,Alexandria,200

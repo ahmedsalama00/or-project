@@ -1,0 +1,423 @@
+{
+ "$defs": {
+  "ConstraintCheck": {
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "lhs": {
+     "title": "Lhs",
+     "type": "number"
+    },
+    "op": {
+     "title": "Op",
+     "type": "string"
+    },
+    "rhs": {
+     "title": "Rhs",
+     "type": "number"
+    },
+    "ok": {
+     "title": "Ok",
+     "type": "boolean"
+    },
+    "slack": {
+     "title": "Slack",
+     "type": "number"
+    }
+   },
+   "required": [
+    "name",
+    "lhs",
+    "op",
+    "rhs",
+    "ok",
+    "slack"
+   ],
+   "title": "ConstraintCheck",
+   "type": "object"
+  },
+  "Financials": {
+   "properties": {
+    "revenue": {
+     "default": 0,
+     "title": "Revenue",
+     "type": "number"
+    },
+    "production_cost": {
+     "default": 0,
+     "title": "Production Cost",
+     "type": "number"
+    },
+    "material_purchase_cost": {
+     "default": 0,
+     "title": "Material Purchase Cost",
+     "type": "number"
+    },
+    "transport_cost": {
+     "default": 0,
+     "title": "Transport Cost",
+     "type": "number"
+    },
+    "resource_cost": {
+     "default": 0,
+     "title": "Resource Cost",
+     "type": "number"
+    },
+    "shortage_penalty": {
+     "default": 0,
+     "title": "Shortage Penalty",
+     "type": "number"
+    },
+    "profit": {
+     "default": 0,
+     "title": "Profit",
+     "type": "number"
+    },
+    "cash_spent": {
+     "default": 0,
+     "title": "Cash Spent",
+     "type": "number"
+    },
+    "budget": {
+     "default": 0,
+     "title": "Budget",
+     "type": "number"
+    },
+    "budget_used_pct": {
+     "default": 0,
+     "title": "Budget Used Pct",
+     "type": "number"
+    }
+   },
+   "title": "Financials",
+   "type": "object"
+  },
+  "MaterialUsage": {
+   "properties": {
+    "material": {
+     "title": "Material",
+     "type": "string"
+    },
+    "consumed": {
+     "title": "Consumed",
+     "type": "number"
+    },
+    "from_stock": {
+     "title": "From Stock",
+     "type": "number"
+    },
+    "purchased": {
+     "title": "Purchased",
+     "type": "number"
+    },
+    "purchase_limit": {
+     "title": "Purchase Limit",
+     "type": "number"
+    }
+   },
+   "required": [
+    "material",
+    "consumed",
+    "from_stock",
+    "purchased",
+    "purchase_limit"
+   ],
+   "title": "MaterialUsage",
+   "type": "object"
+  },
+  "PlanLine": {
+   "properties": {
+    "product": {
+     "title": "Product",
+     "type": "string"
+    },
+    "machine": {
+     "title": "Machine",
+     "type": "string"
+    },
+    "quantity": {
+     "title": "Quantity",
+     "type": "number"
+    }
+   },
+   "required": [
+    "product",
+    "machine",
+    "quantity"
+   ],
+   "title": "PlanLine",
+   "type": "object"
+  },
+  "ResourceUse": {
+   "properties": {
+    "resource": {
+     "title": "Resource",
+     "type": "string"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "used": {
+     "title": "Used",
+     "type": "number"
+    },
+    "capacity": {
+     "title": "Capacity",
+     "type": "number"
+    },
+    "pct": {
+     "title": "Pct",
+     "type": "number"
+    },
+    "cost": {
+     "title": "Cost",
+     "type": "number"
+    }
+   },
+   "required": [
+    "resource",
+    "unit",
+    "used",
+    "capacity",
+    "pct",
+    "cost"
+   ],
+   "title": "ResourceUse",
+   "type": "object"
+  },
+  "Shipment": {
+   "properties": {
+    "product": {
+     "title": "Product",
+     "type": "string"
+    },
+    "region": {
+     "title": "Region",
+     "type": "string"
+    },
+    "quantity": {
+     "title": "Quantity",
+     "type": "number"
+    },
+    "demand": {
+     "title": "Demand",
+     "type": "number"
+    },
+    "unmet": {
+     "title": "Unmet",
+     "type": "number"
+    }
+   },
+   "required": [
+    "product",
+    "region",
+    "quantity",
+    "demand",
+    "unmet"
+   ],
+   "title": "Shipment",
+   "type": "object"
+  },
+  "Utilization": {
+   "properties": {
+    "machine": {
+     "title": "Machine",
+     "type": "string"
+    },
+    "used_hours": {
+     "title": "Used Hours",
+     "type": "number"
+    },
+    "capacity_hours": {
+     "title": "Capacity Hours",
+     "type": "number"
+    },
+    "pct": {
+     "title": "Pct",
+     "type": "number"
+    }
+   },
+   "required": [
+    "machine",
+    "used_hours",
+    "capacity_hours",
+    "pct"
+   ],
+   "title": "Utilization",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "status": {
+   "enum": [
+    "OPTIMAL",
+    "FEASIBLE",
+    "INFEASIBLE",
+    "UNBOUNDED",
+    "TIME_LIMIT",
+    "ERROR"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "template": {
+   "default": "maximize_profit_v1",
+   "title": "Template",
+   "type": "string"
+  },
+  "model_version": {
+   "default": "1.0.0",
+   "title": "Model Version",
+   "type": "string"
+  },
+  "method": {
+   "default": "ortools_mip",
+   "title": "Method",
+   "type": "string"
+  },
+  "solver_backend": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Solver Backend"
+  },
+  "objective_value": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Objective Value"
+  },
+  "objective_label": {
+   "default": "profit",
+   "title": "Objective Label",
+   "type": "string"
+  },
+  "objective_sense": {
+   "default": "max",
+   "title": "Objective Sense",
+   "type": "string"
+  },
+  "production_plan": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/PlanLine"
+   },
+   "title": "Production Plan",
+   "type": "array"
+  },
+  "material_usage": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/MaterialUsage"
+   },
+   "title": "Material Usage",
+   "type": "array"
+  },
+  "shipments": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Shipment"
+   },
+   "title": "Shipments",
+   "type": "array"
+  },
+  "financials": {
+   "$ref": "#/$defs/Financials",
+   "default": {
+    "revenue": 0.0,
+    "production_cost": 0.0,
+    "material_purchase_cost": 0.0,
+    "transport_cost": 0.0,
+    "resource_cost": 0.0,
+    "shortage_penalty": 0.0,
+    "profit": 0.0,
+    "cash_spent": 0.0,
+    "budget": 0.0,
+    "budget_used_pct": 0.0
+   }
+  },
+  "utilization": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Utilization"
+   },
+   "title": "Utilization",
+   "type": "array"
+  },
+  "resource_use": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/ResourceUse"
+   },
+   "title": "Resource Use",
+   "type": "array"
+  },
+  "constraint_checks": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/ConstraintCheck"
+   },
+   "title": "Constraint Checks",
+   "type": "array"
+  },
+  "binding_constraints": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Binding Constraints",
+   "type": "array"
+  },
+  "warnings": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Warnings",
+   "type": "array"
+  },
+  "diagnostics": {
+   "additionalProperties": true,
+   "default": {},
+   "title": "Diagnostics",
+   "type": "object"
+  },
+  "solve_time_ms": {
+   "default": 0,
+   "title": "Solve Time Ms",
+   "type": "integer"
+  },
+  "error": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Error"
+  }
+ },
+ "required": [
+  "status"
+ ],
+ "title": "OptimizationResult",
+ "type": "object"
+}

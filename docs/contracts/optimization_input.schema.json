@@ -1,0 +1,411 @@
+{
+ "$defs": {
+  "BomLine": {
+   "properties": {
+    "product": {
+     "title": "Product",
+     "type": "string"
+    },
+    "material": {
+     "title": "Material",
+     "type": "string"
+    },
+    "qty_per_unit": {
+     "minimum": 0,
+     "title": "Qty Per Unit",
+     "type": "number"
+    }
+   },
+   "required": [
+    "product",
+    "material",
+    "qty_per_unit"
+   ],
+   "title": "BomLine",
+   "type": "object"
+  },
+  "DemandLine": {
+   "properties": {
+    "product": {
+     "title": "Product",
+     "type": "string"
+    },
+    "region": {
+     "title": "Region",
+     "type": "string"
+    },
+    "quantity": {
+     "minimum": 0,
+     "title": "Quantity",
+     "type": "number"
+    },
+    "price": {
+     "minimum": 0,
+     "title": "Price",
+     "type": "number"
+    },
+    "ship_cost": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Ship Cost",
+     "type": "number"
+    },
+    "shortage_penalty": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Shortage Penalty",
+     "type": "number"
+    }
+   },
+   "required": [
+    "product",
+    "region",
+    "quantity",
+    "price"
+   ],
+   "title": "DemandLine",
+   "type": "object"
+  },
+  "Machine": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "capacity_hours": {
+     "minimum": 0,
+     "title": "Capacity Hours",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "capacity_hours"
+   ],
+   "title": "Machine",
+   "type": "object"
+  },
+  "Material": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "unit": {
+     "default": "kg",
+     "title": "Unit",
+     "type": "string"
+    },
+    "stock": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Stock",
+     "type": "number"
+    },
+    "purchase_cost": {
+     "minimum": 0,
+     "title": "Purchase Cost",
+     "type": "number"
+    },
+    "purchase_limit": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Purchase Limit",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "purchase_cost"
+   ],
+   "title": "Material",
+   "type": "object"
+  },
+  "Product": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "unit": {
+     "default": "unit",
+     "title": "Unit",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "title": "Product",
+   "type": "object"
+  },
+  "Region": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "transport_capacity": {
+     "minimum": 0,
+     "title": "Transport Capacity",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "transport_capacity"
+   ],
+   "title": "Region",
+   "type": "object"
+  },
+  "Resource": {
+   "description": "A shared capacity that production consumes besides machine time: labour hours, electricity (MWh),\nfurnace heats, maceration-tank litres, QC lab hours, compressed air ... Anything with 'X per unit' and a period limit.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "unit": {
+     "default": "h",
+     "title": "Unit",
+     "type": "string"
+    },
+    "capacity": {
+     "minimum": 0,
+     "title": "Capacity",
+     "type": "number"
+    },
+    "cost_per_unit": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Cost Per Unit",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "capacity"
+   ],
+   "title": "Resource",
+   "type": "object"
+  },
+  "ResourceUsage": {
+   "properties": {
+    "product": {
+     "title": "Product",
+     "type": "string"
+    },
+    "resource": {
+     "title": "Resource",
+     "type": "string"
+    },
+    "qty_per_unit": {
+     "minimum": 0,
+     "title": "Qty Per Unit",
+     "type": "number"
+    }
+   },
+   "required": [
+    "product",
+    "resource",
+    "qty_per_unit"
+   ],
+   "title": "ResourceUsage",
+   "type": "object"
+  },
+  "Route": {
+   "properties": {
+    "product": {
+     "title": "Product",
+     "type": "string"
+    },
+    "machine": {
+     "title": "Machine",
+     "type": "string"
+    },
+    "time_per_unit": {
+     "exclusiveMinimum": 0,
+     "title": "Time Per Unit",
+     "type": "number"
+    },
+    "cost_per_unit": {
+     "minimum": 0,
+     "title": "Cost Per Unit",
+     "type": "number"
+    }
+   },
+   "required": [
+    "product",
+    "machine",
+    "time_per_unit",
+    "cost_per_unit"
+   ],
+   "title": "Route",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "template": {
+   "default": "maximize_profit_v1",
+   "enum": [
+    "maximize_profit_v1",
+    "minimize_cost_v1",
+    "maximize_output_v1",
+    "meet_demand_v1"
+   ],
+   "title": "Template",
+   "type": "string"
+  },
+  "model_version": {
+   "default": "1.0.0",
+   "title": "Model Version",
+   "type": "string"
+  },
+  "currency": {
+   "default": "EGP",
+   "title": "Currency",
+   "type": "string"
+  },
+  "horizon_label": {
+   "default": "week",
+   "title": "Horizon Label",
+   "type": "string"
+  },
+  "demand_policy": {
+   "default": "shortage_allowed",
+   "enum": [
+    "must_fulfil",
+    "shortage_allowed"
+   ],
+   "title": "Demand Policy",
+   "type": "string"
+  },
+  "cost_convention": {
+   "default": "conversion_only",
+   "enum": [
+    "conversion_only",
+    "includes_materials"
+   ],
+   "title": "Cost Convention",
+   "type": "string"
+  },
+  "products": {
+   "items": {
+    "$ref": "#/$defs/Product"
+   },
+   "title": "Products",
+   "type": "array"
+  },
+  "machines": {
+   "items": {
+    "$ref": "#/$defs/Machine"
+   },
+   "title": "Machines",
+   "type": "array"
+  },
+  "materials": {
+   "items": {
+    "$ref": "#/$defs/Material"
+   },
+   "title": "Materials",
+   "type": "array"
+  },
+  "regions": {
+   "items": {
+    "$ref": "#/$defs/Region"
+   },
+   "title": "Regions",
+   "type": "array"
+  },
+  "production": {
+   "items": {
+    "$ref": "#/$defs/Route"
+   },
+   "title": "Production",
+   "type": "array"
+  },
+  "bom": {
+   "items": {
+    "$ref": "#/$defs/BomLine"
+   },
+   "title": "Bom",
+   "type": "array"
+  },
+  "demand": {
+   "items": {
+    "$ref": "#/$defs/DemandLine"
+   },
+   "title": "Demand",
+   "type": "array"
+  },
+  "resources": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Resource"
+   },
+   "title": "Resources",
+   "type": "array"
+  },
+  "resource_usage": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/ResourceUsage"
+   },
+   "title": "Resource Usage",
+   "type": "array"
+  },
+  "budget": {
+   "minimum": 0,
+   "title": "Budget",
+   "type": "number"
+  },
+  "time_limit_seconds": {
+   "default": 30,
+   "exclusiveMinimum": 0,
+   "title": "Time Limit Seconds",
+   "type": "number"
+  },
+  "integer_quantities": {
+   "default": true,
+   "title": "Integer Quantities",
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "products",
+  "machines",
+  "materials",
+  "regions",
+  "production",
+  "bom",
+  "demand",
+  "budget"
+ ],
+ "title": "OptimizationInput",
+ "type": "object"
+}

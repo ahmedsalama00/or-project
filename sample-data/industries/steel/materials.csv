@@ -1,0 +1,6 @@
+code,name,unit,purchase_cost,purchase_limit
+SCRAP,Steel scrap (HMS 1&2),ton,19500,4000
+BILLET,Purchased billets 130 mm,ton,29000,1500
+FEALLOY,Ferroalloys (FeMn + FeSi),kg,95,80000
+ELECTRODE,Graphite electrodes,kg,260,12000
+LIME,Lime (fluxes),ton,1800,300

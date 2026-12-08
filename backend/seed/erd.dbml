@@ -1,0 +1,107 @@
+Table factory_sites {
+  id uuid [pk]
+  name varchar
+  currency varchar
+}
+
+Table products {
+  id uuid [pk]
+  factory_id uuid [ref: > factory_sites.id]
+  code varchar
+  name varchar
+}
+
+Table machines {
+  id uuid [pk]
+  factory_id uuid [ref: > factory_sites.id]
+  code varchar
+  name varchar
+  capacity_hours numeric
+}
+
+Table raw_materials {
+  id uuid [pk]
+  factory_id uuid [ref: > factory_sites.id]
+  code varchar
+  name varchar
+  purchase_cost numeric
+  purchase_limit numeric
+}
+
+Table delivery_regions {
+  id uuid [pk]
+  factory_id uuid [ref: > factory_sites.id]
+  code varchar
+  name varchar
+  transport_capacity numeric
+}
+
+Table production_routes {
+  id uuid [pk]
+  product_id uuid [ref: > products.id]
+  machine_id uuid [ref: > machines.id]
+  time_per_unit numeric
+  cost_per_unit numeric
+}
+
+Table bill_of_materials {
+  id uuid [pk]
+  product_id uuid [ref: > products.id]
+  material_id uuid [ref: > raw_materials.id]
+  qty_per_unit numeric
+}
+
+Table inventory_balances {
+  id uuid [pk]
+  factory_id uuid [ref: > factory_sites.id]
+  item_type varchar
+  item_id uuid
+  quantity numeric
+}
+
+Table customer_orders {
+  id uuid [pk]
+  product_id uuid [ref: > products.id]
+  region_id uuid [ref: > delivery_regions.id]
+  quantity numeric
+  price numeric
+  ship_cost numeric
+}
+
+Table budgets {
+  id uuid [pk]
+  factory_id uuid [ref: > factory_sites.id]
+  horizon varchar
+  amount numeric
+}
+
+Table optimization_runs {
+  id uuid [pk]
+  factory_id uuid [ref: > factory_sites.id]
+  template varchar
+  model_version varchar
+  status varchar
+}
+
+Table optimization_inputs {
+  id uuid [pk]
+  run_id uuid [unique, ref: - optimization_runs.id]
+  payload jsonb
+}
+
+Table optimization_results {
+  id uuid [pk]
+  run_id uuid [unique, ref: - optimization_runs.id]
+  solver_status varchar
+  objective_value numeric
+  result jsonb
+  solve_time_ms int
+}
+
+Table assistant_sessions {
+  id uuid [pk]
+  factory_id uuid [ref: > factory_sites.id]
+  message text
+  extracted jsonb
+  confirmed_params jsonb
+}
